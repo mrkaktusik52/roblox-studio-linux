@@ -51,6 +51,9 @@ async def check(folder, target, read_only=False):
         await call("redo")
         await call("write_script", id="ServerScriptService.Signal", source="print(42)")
         assert (await call("search_scripts", query="42"))["matches"][0]["line"] == 1
+        assert (await call("check_script", id="ServerScriptService.Signal"))["valid"]
+        frame = await call("run_playtest", steps=15)
+        assert any(m["text"] == "42" for m in frame["messages"])
         if "--socket" in arguments:
             await call("focus_instance", id="Workspace.Gate.Lamp")
             picture = await client.call_tool("get_viewport", {})

@@ -143,6 +143,7 @@ fn as_json(v: &Variant, en: Option<&str>) -> Option<Value> {
         V::Enum(x) => en
             .and_then(|e| enum_name(e, x.to_u32()))
             .map_or_else(|| json!(x.to_u32()), |s| json!(s)),
+        V::EnumItem(x) => json!(enum_name(&x.ty, x.value)),
         V::BrickColor(x) => json!(x.to_string()),
         V::ContentId(x) => json!(x.as_str()),
         V::Content(x) if x.as_object().is_none() => json!(x.as_uri().unwrap_or_default()),

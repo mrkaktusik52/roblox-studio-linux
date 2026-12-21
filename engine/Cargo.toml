@@ -9,7 +9,7 @@ anyhow = "1"
 base64 = "0.22"
 glam = "0.34"
 lune-roblox = "0.4.2"
-mlua = { version = "0.12.3", features = ["luau", "serialize"] }
+mlua = { version = "0.12.3", features = ["luau", "serialize", "error-send"] }
 rapier3d = "0.26"
 rbx_binary = "3.1"
 rbx_dom_weak = "4.3"

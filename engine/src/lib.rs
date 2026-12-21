@@ -1,7 +1,9 @@
 pub mod edit;
 pub mod history;
 pub mod mcp;
+pub mod physics;
 pub mod scene;
+pub mod simulation;
 pub mod storage;
 pub mod values;
 
@@ -78,6 +80,16 @@ impl Editor {
             "resolve" => json!({"id":scene::id(&self.dom,&args["id"])?}),
             "snapshot" => json!({"nodes":scene::nodes(&self.dom,self.dom.root_ref())}),
             "classes" => values::classes(),
+            "check_script" => simulation::check(if let Some(src) = args["source"].as_str() {
+                src
+            } else {
+                scene::script_source(
+                    self.dom
+                        .get_by_ref(scene::id(&self.dom, &args["id"])?)
+                        .unwrap(),
+                )?
+            }),
+            "playtest" => simulation::playtest(&self.dom, args)?,
             "list" => scene::list(&self.dom, args)?,
             "inspect" | "read_script" => {
                 let id = scene::id(&self.dom, &args["id"])?;

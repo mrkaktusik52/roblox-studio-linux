@@ -86,6 +86,24 @@ fn catalog() -> Vec<Tool> {
         false,
     );
     add(
+        "check_script",
+        "check_script",
+        "Compile Luau without running it. Supply the id of a script or text in source.",
+        json!({"id":id,"source":text}),
+        &[],
+        true,
+        false,
+    );
+    add(
+        "run_playtest",
+        "playtest",
+        "Run scripts and local physics in a separate disposable process for up to 600 frames. Returns messages and final transforms. This executes the project scripts.",
+        json!({"steps":{"type":"integer","minimum":1,"maximum":600},"player":{"type":"boolean"}}),
+        &[],
+        false,
+        false,
+    );
+    add(
         "search_scripts",
         "search_scripts",
         "Find literal text in script sources. Returns up to 200 matching lines with paths and line numbers.",

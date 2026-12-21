@@ -28,3 +28,11 @@ Run `python3 tests/corpus.py target/debug/rsl-engine /path/to/rbx-test-files` ag
 The initial pass opened 119 files and produced 119 byte-identical unmodified copies. All 119 parsed trees could be encoded again in the original format. Converting between binary and XML succeeded for 118. The published terrain place includes a bundle asset reference that the XML writer cannot represent. The synthetic unknown XML type triggers an import warning and blocks in-place editing of the original file.
 
 The verification pass compares the tree, scripts, tags, attributes and internal references. It does not prove that every property or proprietary feature will behave identically in Studio. Keep a separate original.
+
+## Local test runtime
+
+`rsl-engine test FILE 120 --play` runs two seconds of fixed-step simulation. Omit `--play` for a server-only Run. The interactive worker uses `simulate` and consumes frame requests on stdin. The working document is not modified.
+
+The worker uses a Luau VM, local ModuleScripts, a cooperative task scheduler, signals, a subset of services and rigid-body physics. The player controller uses an upright collision shape. Parts support basic collision geometry, gravity, sensors, touch events and fixed welds. Complex meshes use proxy collision volumes. The worker limits Lua allocation and interrupts long-running Luau code. Do not treat it as an OS sandbox for hostile files.
+
+The simulator does not implement a production server, replication, a Roblox network connection, persistent data stores, full humanoid behavior, avatar animation or every API. A script that runs here still needs testing on Roblox. The local client and server share a process and instance tree.

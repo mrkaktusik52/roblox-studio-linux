@@ -137,13 +137,11 @@ pub fn part_shape(inst: &Instance) -> &'static str {
         "CornerWedgePart" => "CornerWedge",
         "TrussPart" => "Truss",
         "MeshPart" => "Mesh",
-        _ => {
-            if let Some(Variant::Enum(e)) = get(inst, "Shape") {
-                values::enum_name("PartType", e.to_u32()).unwrap_or("Block")
-            } else {
-                "Block"
-            }
-        }
+        _ => match get(inst, "Shape") {
+            Some(Variant::EnumItem(v)) => values::enum_name(&v.ty, v.value).unwrap_or("Block"),
+            Some(Variant::Enum(e)) => values::enum_name("PartType", e.to_u32()).unwrap_or("Block"),
+            _ => "Block",
+        },
     }
 }
 
