@@ -1,5 +1,6 @@
 pub mod edit;
 pub mod history;
+pub mod mcp;
 pub mod scene;
 pub mod storage;
 pub mod values;
@@ -71,6 +72,10 @@ impl Editor {
                 json!({})
             }
             "status" => json!({}),
+            "validate_tool" => {
+                json!({"command":mcp::command(&args["params"],true,args["read_only"].as_bool().unwrap_or(true))?})
+            }
+            "resolve" => json!({"id":scene::id(&self.dom,&args["id"])?}),
             "snapshot" => json!({"nodes":scene::nodes(&self.dom,self.dom.root_ref())}),
             "classes" => values::classes(),
             "list" => scene::list(&self.dom, args)?,
