@@ -1,0 +1,16 @@
+/build*/
+/target/
+/out/
+*.user
+.cache/
+.idea/
+.vscode/
+.env*
+*.bak
+*.autosave
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+!examples/*.rbxlx
+!tests/fixtures/*
