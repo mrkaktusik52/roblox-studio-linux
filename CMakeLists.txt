@@ -35,6 +35,7 @@ add_custom_command(OUTPUT ${RUST_BINS}
 add_custom_target(rsl-tools ALL DEPENDS ${RUST_BINS})
 
 add_library(studio STATIC
+    app/session.cpp app/controls.cpp app/scripteditor.cpp app/inspector.cpp app/explorer.cpp
     app/common.cpp app/geometry.cpp app/renderer.cpp app/viewport.cpp
 )
 target_include_directories(studio PUBLIC app)

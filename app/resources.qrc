@@ -1,5 +1,6 @@
 <RCC>
   <qresource prefix="/">
+    <file>style.qss</file>
     <file>shaders/world.vert</file>
     <file>shaders/world.frag</file>
     <file>shaders/sky.vert</file>
