@@ -20,3 +20,11 @@ Imports identify dependencies. They do not describe the engine's algorithms, phy
 4. Exercise MCP with a real client over standard I/O and compare the resulting project with the desktop view.
 5. Exercise the desktop under Linux with an OpenGL context. Check both interface languages.
 6. Verify cloud requests without publishing private content or storing a key in the repository.
+
+## File tests
+
+Run `python3 tests/corpus.py target/debug/rsl-engine /path/to/rbx-test-files` against [the external corpus](https://github.com/rojo-rbx/rbx-test-files/tree/59479fd). The script only writes temporary copies.
+
+The initial pass opened 119 files and produced 119 byte-identical unmodified copies. All 119 parsed trees could be encoded again in the original format. Converting between binary and XML succeeded for 118. The published terrain place includes a bundle asset reference that the XML writer cannot represent. The synthetic unknown XML type triggers an import warning and blocks in-place editing of the original file.
+
+The verification pass compares the tree, scripts, tags, attributes and internal references. It does not prove that every property or proprietary feature will behave identically in Studio. Keep a separate original.

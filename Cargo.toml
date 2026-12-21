@@ -1,0 +1,15 @@
+[workspace]
+members = ["engine"]
+resolver = "3"
+
+[profile.release]
+strip = "debuginfo"
+lto = "thin"
+[profile.dev]
+debug = 1
+[profile.dev.package.rapier3d]
+opt-level = 2
+[profile.dev.package.parry3d]
+opt-level = 2
+[profile.dev.package.luau0-src]
+opt-level = 2
